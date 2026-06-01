@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rincón del Pug | Adopciones</title>
+    <style>
+        /* CSS: Estilos de la página */
+        :root {
+            --primary-color: #d4a373;
+            --secondary-color: #faedcd;
+            --text-color: #4a3728;
+            --bg-color: #fefae0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sección Hero (Inicio) */
+        .hero {
+            height: 70vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* Sección de Adopción */
+        .adoption-section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .adoption-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Cuadrícula dinámica de pugs */
+        .pug-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pug-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .pug-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pug-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .pug-info {
+            padding: 1.5rem;
+        }
+
+        .pug-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pug-info p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .adopt-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .adopt-btn:hover {
+            background-color: #b08257;
+        }
+
+        /* Sección de Contacto y Footer */
+        footer {
+            background-color: var(--text-color);
+            color: var(--secondary-color);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            line-height: 1.8;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🐾 El Rincón del Pug</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#adopta">Adopta un Pug</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h2>Encuentra a tu mejor amigo arrugado</h2>
+        <p>Dale una segunda oportunidad a un pug. En nuestro centro rescatamos, cuidamos y buscamos familias llenas de amor para estos pequeños de gran corazón.</p>
+    </section>
+
+    <section id="adopta" class="adoption-section">
+        <h2>Pugs esperando un hogar</h2>
+        <div class="pug-grid" id="pug-grid">
+            </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-section">
+            <h3>📞 Llámanos</h3>
+            <p>Teléfono: +593 99 123 4567</p>
+            <p>Lunes a Sábado: 9:00 AM - 6:00 PM</p>
+        </div>
+        <div class="footer-section">
+            <h3>📱 Redes Sociales</h3>
+            <a href="#">Instagram: @rincondelpug</a>
+            <a href="#">Facebook: /ElRinconDelPug</a>
+            <a href="#">TikTok: @pugs_al_rescate</a>
+        </div>
+        <div class="footer-section">
+            <h3>📍 Ubicación</h3>
+            <p>Av. Las Arrugas 123 y Cola Rizada</p>
+            <p>Machala, El Oro, Ecuador</p>
+        </div>
+    </footer>
+
+    <script>
+        // Base de datos simulada de pugs en adopción
+        const pugsEnAdopcion = [
+            {
+                nombre: "Pancho",
+                edad: "3 años",
+                personalidad: "Juguetón y comelón. Le encantan las siestas al sol.",
+                imagen: "https://images.unsplash.com/photo-1525253013412-55c1a69a5738?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                nombre: "Lola",
+                edad: "1.5 años",
+                personalidad: "Muy cari
